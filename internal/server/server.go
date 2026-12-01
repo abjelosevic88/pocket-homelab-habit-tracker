@@ -224,6 +224,8 @@ func (s *Server) Router() http.Handler {
 			r.Get("/export.csv", s.handleExportCSV)
 			r.Post("/import", s.handleImportJSON)
 			r.Get(strings.TrimPrefix(core.PortablePath, "/api/v1"), portable.Handler())
+			// the listed fields only, for a reader such as Pocket Insights (records.go)
+			r.Get(strings.TrimPrefix(core.RecordsPath, "/api/v1"), s.recordsRoute().Handler())
 
 			// what Pocket Search, Pocket Day and Pocket Hub ask (capabilities.go)
 			r.Get("/pocket/search", core.SearchHandler(s.pocketSearch))
@@ -333,7 +335,7 @@ func (s *Server) manifest() core.Manifest {
 		Icon:        "/favicon.svg", Version: Version,
 		URL: s.cfg.CoreAppURL, PublicURL: s.cfg.BaseURL, HealthPath: "/healthz", EnvPrefix: "HABITS", Category: "Everyday",
 		Publishes:    []string{"habits.marked", "habits.unmarked", "habits.tracked", "habits.checkin"},
-		Offers:       linkOffers,
+		Offers:       append(append([]core.Offer(nil), linkOffers...), records.Offer()),
 		Portable:     portable,
 		Capabilities: capabilities,
 	}

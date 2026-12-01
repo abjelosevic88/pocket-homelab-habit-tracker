@@ -23,6 +23,7 @@ With Pocket Core on the box, another Pocket app can act for a person with a five
 | `pocket:day` | See what happened on a day | `GET /pocket/day/{date}` |
 | `pocket:widget` | Show a summary | `GET /pocket/widget` |
 | `pocket:capture` | Keep a quick line | `POST /pocket/capture` |
+| `pocket:records` | Read the listed fields of your records | `GET /pocket/records` |
 
 Anything else answers `403` ("this Pocket Core link does not cover …"). Events published for a change made through a link carry `"via": "<acting app slug>"`. Links are switched on and off in Core → **Links** (box-wide) and **Settings → Apps acting for me** (per person).
 
@@ -105,6 +106,7 @@ Trackers mirror this under `/trackers`: `{"name","kind":"scale"|"number"|"yesno"
 | `GET` | `/export.json`, `/export.csv` | Everything. |
 | `POST` | `/import` | Merge an export JSON (habits and trackers matched by name; only days and journal lines not there yet are added, so a second run adds nothing). |
 | `GET` | `/pocket/portable` | Pocket Move can copy your habits out and bring them in (link scopes `move:export`, `move:import`). |
+| `GET` | `/pocket/records` | The listed fields only, for a reader such as Pocket Insights (link scope `pocket:records`): your habits and trackers (`habit`: name, type, kind, unit, planned weekdays and how many a week, a tracker's range, start and end dates) and every marked day (`checkin`: the habit, the date, done or missed, or a tracker's value and unit). Never the journal, the colours, the reminder address or the weather. |
 | `GET` | `/healthz`, `/readyz`, `/metrics` | Unauthenticated, outside `/api/v1`. |
 
 ## Recipes
